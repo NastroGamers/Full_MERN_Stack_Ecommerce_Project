@@ -40,11 +40,19 @@ var orderSchema = new mongoose.Schema(
     paymentInfo: {
       razorpayOrderId: {
         type: String,
-        required: true,
       },
       razorpayPaymentId: {
         type: String,
-        required: true,
+      },
+      method: {
+        type: String,
+        enum: ['razorpay', 'cod', 'upi', 'card', 'wallet'],
+        default: 'razorpay',
+      },
+      status: {
+        type: String,
+        enum: ['pending', 'completed', 'failed', 'refunded'],
+        default: 'pending',
       },
     },
     orderItems: [
@@ -85,10 +93,86 @@ var orderSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    deliveryCharge: {
+      type: Number,
+      default: 0,
+    },
+    coupon: {
+      code: String,
+      discount: Number,
+    },
     orderStatus: {
       type: String,
-      default: "Ordered",
+      enum: [
+        'Pending',
+        'Confirmed',
+        'Processing',
+        'Packed',
+        'Out for Delivery',
+        'Delivered',
+        'Cancelled',
+        'Returned',
+      ],
+      default: 'Pending',
     },
+    statusHistory: [{
+      status: String,
+      timestamp: {
+        type: Date,
+        default: Date.now,
+      },
+      updatedBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+      },
+      note: String,
+    }],
+    deliverySlot: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'DeliverySlot',
+    },
+    scheduledDeliveryDate: Date,
+    scheduledTimeSlot: {
+      startTime: String,
+      endTime: String,
+    },
+    deliveryPerson: {
+      id: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+      },
+      name: String,
+      phone: String,
+      currentLocation: {
+        latitude: Number,
+        longitude: Number,
+        updatedAt: Date,
+      },
+      vehicleNumber: String,
+    },
+    tracking: {
+      estimatedDeliveryTime: Date,
+      actualDeliveryTime: Date,
+      otpForDelivery: String,
+      deliveryProof: {
+        images: [String],
+        signature: String,
+      },
+      locationHistory: [{
+        latitude: Number,
+        longitude: Number,
+        timestamp: Date,
+      }],
+    },
+    cancellationReason: String,
+    returnReason: String,
+    refundAmount: Number,
+    refundStatus: {
+      type: String,
+      enum: ['pending', 'processing', 'completed', 'rejected'],
+    },
+    notes: String,
+    customerNotes: String,
   },
   {
     timestamps: true,
