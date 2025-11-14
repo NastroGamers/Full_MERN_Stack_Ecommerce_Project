@@ -6,16 +6,27 @@ import {
   AiOutlineUser,
   AiOutlineBgColors,
   AiOutlineLogout,
+  AiOutlineBarChart,
+  AiOutlineDollarCircle,
 } from "react-icons/ai";
 
-import { RiCouponLine } from "react-icons/ri";
+import { RiCouponLine, RiRefund2Line } from "react-icons/ri";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Link } from "react-router-dom";
 import { Outlet } from "react-router-dom";
 import { ImBlog } from "react-icons/im";
 import { IoIosNotifications } from "react-icons/io";
-import { FaClipboardList, FaBloggerB } from "react-icons/fa";
+import {
+  FaClipboardList,
+  FaBloggerB,
+  FaTruck,
+  FaWarehouse,
+  FaUserTie,
+  FaBullhorn,
+  FaChartLine,
+} from "react-icons/fa";
+import { MdInventory, MdLocalShipping } from "react-icons/md";
 import { SiBrandfolder } from "react-icons/si";
 import { BiCategoryAlt } from "react-icons/bi";
 import { Layout, Menu, theme } from "antd";
@@ -109,22 +120,144 @@ const MainLayout = () => {
             {
               key: "orders",
               icon: <FaClipboardList className="fs-4" />,
-              label: "Orders",
+              label: "Order Management",
+              children: [
+                {
+                  key: "orders",
+                  icon: <FaClipboardList className="fs-4" />,
+                  label: "All Orders",
+                },
+                {
+                  key: "order-assignment",
+                  icon: <MdLocalShipping className="fs-4" />,
+                  label: "Order Assignment",
+                },
+              ],
             },
             {
-              key: "marketing",
-              icon: <RiCouponLine className="fs-4" />,
-              label: "Marketing",
+              key: "inventory",
+              icon: <MdInventory className="fs-4" />,
+              label: "Inventory",
+              children: [
+                {
+                  key: "inventory-overview",
+                  icon: <MdInventory className="fs-4" />,
+                  label: "Overview",
+                },
+                {
+                  key: "low-stock",
+                  icon: <MdInventory className="fs-4" />,
+                  label: "Low Stock Alerts",
+                },
+                {
+                  key: "stock-management",
+                  icon: <FaWarehouse className="fs-4" />,
+                  label: "Stock Management",
+                },
+              ],
+            },
+            {
+              key: "vendors",
+              icon: <FaUserTie className="fs-4" />,
+              label: "Vendor Management",
+              children: [
+                {
+                  key: "vendor-list",
+                  icon: <FaUserTie className="fs-4" />,
+                  label: "All Vendors",
+                },
+                {
+                  key: "add-vendor",
+                  icon: <FaUserTie className="fs-4" />,
+                  label: "Add Vendor",
+                },
+              ],
+            },
+            {
+              key: "delivery",
+              icon: <FaTruck className="fs-4" />,
+              label: "Delivery Management",
+              children: [
+                {
+                  key: "delivery-agents",
+                  icon: <FaTruck className="fs-4" />,
+                  label: "Delivery Agents",
+                },
+                {
+                  key: "add-delivery-agent",
+                  icon: <FaTruck className="fs-4" />,
+                  label: "Add Agent",
+                },
+                {
+                  key: "agent-performance",
+                  icon: <FaChartLine className="fs-4" />,
+                  label: "Performance",
+                },
+              ],
+            },
+            {
+              key: "promotions",
+              icon: <FaBullhorn className="fs-4" />,
+              label: "Promotions",
               children: [
                 {
                   key: "coupon",
-                  icon: <ImBlog className="fs-4" />,
+                  icon: <RiCouponLine className="fs-4" />,
                   label: "Add Coupon",
                 },
                 {
                   key: "coupon-list",
                   icon: <RiCouponLine className="fs-4" />,
                   label: "Coupon List",
+                },
+                {
+                  key: "banner-list",
+                  icon: <FaBullhorn className="fs-4" />,
+                  label: "Banners",
+                },
+                {
+                  key: "flash-sale-list",
+                  icon: <FaBullhorn className="fs-4" />,
+                  label: "Flash Sales",
+                },
+              ],
+            },
+            {
+              key: "payments",
+              icon: <AiOutlineDollarCircle className="fs-4" />,
+              label: "Payments & Refunds",
+              children: [
+                {
+                  key: "payment-overview",
+                  icon: <AiOutlineDollarCircle className="fs-4" />,
+                  label: "Payment Overview",
+                },
+                {
+                  key: "refund-list",
+                  icon: <RiRefund2Line className="fs-4" />,
+                  label: "Refund Requests",
+                },
+              ],
+            },
+            {
+              key: "analytics",
+              icon: <AiOutlineBarChart className="fs-4" />,
+              label: "Reports & Analytics",
+              children: [
+                {
+                  key: "sales-report",
+                  icon: <AiOutlineBarChart className="fs-4" />,
+                  label: "Sales Report",
+                },
+                {
+                  key: "user-analytics",
+                  icon: <AiOutlineBarChart className="fs-4" />,
+                  label: "User Analytics",
+                },
+                {
+                  key: "delivery-analytics",
+                  icon: <AiOutlineBarChart className="fs-4" />,
+                  label: "Delivery Analytics",
                 },
               ],
             },

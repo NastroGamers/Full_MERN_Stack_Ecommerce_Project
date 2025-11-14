@@ -46,6 +46,13 @@ const notificationRouter = require("./routes/notificationRoute");
 const chatRouter = require("./routes/chatRoute");
 const faqRouter = require("./routes/faqRoute");
 const orderTrackingRouter = require("./routes/orderTrackingRoute");
+const vendorRouter = require("./routes/vendorRoute");
+const deliveryAgentRouter = require("./routes/deliveryAgentRoute");
+const refundRouter = require("./routes/refundRoute");
+const bannerRouter = require("./routes/bannerRoute");
+const flashSaleRouter = require("./routes/flashSaleRoute");
+const inventoryRouter = require("./routes/inventoryRoute");
+const analyticsRouter = require("./routes/analyticsRoute");
 
 // Connect to database
 dbConnect();
@@ -81,6 +88,13 @@ app.use("/api/notifications", notificationRouter);
 app.use("/api/chat", chatRouter);
 app.use("/api/faq", faqRouter);
 app.use("/api/order-tracking", orderTrackingRouter);
+app.use("/api/vendor", vendorRouter);
+app.use("/api/delivery-agent", deliveryAgentRouter);
+app.use("/api/refund", refundRouter);
+app.use("/api/banner", bannerRouter);
+app.use("/api/flash-sale", flashSaleRouter);
+app.use("/api/inventory", inventoryRouter);
+app.use("/api/analytics", analyticsRouter);
 
 // Socket.io connection handling
 io.on("connection", (socket) => {
